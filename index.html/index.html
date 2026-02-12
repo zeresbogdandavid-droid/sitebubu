@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentru Riana ❤️</title>
+    <style>
+        body {
+            background-color: #ffebee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .couple-img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 5px solid #ffcdd2;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 100px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            z-index: 10;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #c2185b;
+        }
+
+        #noBtn {
+            background-color: #757575;
+            color: white;
+            position: absolute;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #celebration {
+            font-size: 1.5rem;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <h1>Riana... ❤️</h1>
+        <img src="1000184697.jpg" alt="Noi doi" class="couple-img">
+        <p style="font-size: 1.3rem; font-weight: 500;">Vrei să fii Valentinul meu?</p>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Absolut!</button>
+            <button id="noBtn" onmouseover="moveButton()">Niciodată</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="hidden">
+        <h1>Yaaaay! Știam eu! 😍</h1>
+        <p>Te iubesc bubulina mea! O să avem cel mai frumos Valentine's Day!</p>
+        <div style="font-size: 5rem;">🌹💖✨</div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('celebration').classList.remove('hidden');
+            document.body.style.backgroundColor = "#ffcdd2";
+        }
+    </script>
+</body>
+</html>
